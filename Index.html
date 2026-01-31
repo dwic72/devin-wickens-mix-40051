@@ -155,15 +155,218 @@
       font-size: 0.9rem;
     }
 
+    /* SMOOTH SCROLL */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* AUDIO VISUALIZER */
+    .visualizer {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 4px;
+      height: 60px;
+      margin: 30px auto;
+    }
+
+    .visualizer .bar {
+      width: 6px;
+      background: linear-gradient(to top, var(--purple), var(--purple-light));
+      border-radius: 3px;
+      animation: bounce 1s ease-in-out infinite;
+    }
+
+    .visualizer .bar:nth-child(1) { animation-delay: 0s; height: 20px; }
+    .visualizer .bar:nth-child(2) { animation-delay: 0.1s; height: 35px; }
+    .visualizer .bar:nth-child(3) { animation-delay: 0.2s; height: 50px; }
+    .visualizer .bar:nth-child(4) { animation-delay: 0.3s; height: 25px; }
+    .visualizer .bar:nth-child(5) { animation-delay: 0.4s; height: 45px; }
+    .visualizer .bar:nth-child(6) { animation-delay: 0.5s; height: 30px; }
+    .visualizer .bar:nth-child(7) { animation-delay: 0.6s; height: 55px; }
+    .visualizer .bar:nth-child(8) { animation-delay: 0.7s; height: 40px; }
+    .visualizer .bar:nth-child(9) { animation-delay: 0.8s; height: 20px; }
+    .visualizer .bar:nth-child(10) { animation-delay: 0.9s; height: 35px; }
+    .visualizer .bar:nth-child(11) { animation-delay: 0.15s; height: 45px; }
+    .visualizer .bar:nth-child(12) { animation-delay: 0.25s; height: 30px; }
+    .visualizer .bar:nth-child(13) { animation-delay: 0.35s; height: 50px; }
+    .visualizer .bar:nth-child(14) { animation-delay: 0.45s; height: 25px; }
+    .visualizer .bar:nth-child(15) { animation-delay: 0.55s; height: 40px; }
+
+    @keyframes bounce {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.4); }
+    }
+
+    /* FLOATING EQUALIZER */
+    .floating-eq {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 30px;
+      opacity: 0.6;
+      z-index: 998;
+    }
+
+    .floating-eq .eq-bar {
+      width: 4px;
+      background: var(--purple-light);
+      border-radius: 2px;
+      animation: eq-bounce 0.8s ease-in-out infinite;
+    }
+
+    .floating-eq .eq-bar:nth-child(1) { animation-delay: 0s; height: 10px; }
+    .floating-eq .eq-bar:nth-child(2) { animation-delay: 0.15s; height: 20px; }
+    .floating-eq .eq-bar:nth-child(3) { animation-delay: 0.3s; height: 15px; }
+    .floating-eq .eq-bar:nth-child(4) { animation-delay: 0.45s; height: 25px; }
+    .floating-eq .eq-bar:nth-child(5) { animation-delay: 0.6s; height: 12px; }
+
+    @keyframes eq-bounce {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50% { transform: scaleY(0.3); opacity: 0.7; }
+    }
+
+    /* PULSING WAVE BACKGROUND */
+    .wave-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .wave-bg::before,
+    .wave-bg::after {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: radial-gradient(ellipse at center, rgba(106,13,173,0.15) 0%, transparent 60%);
+      animation: pulse-wave 8s ease-in-out infinite;
+    }
+
+    .wave-bg::after {
+      animation-delay: 4s;
+      background: radial-gradient(ellipse at center, rgba(155,107,214,0.1) 0%, transparent 50%);
+    }
+
+    @keyframes pulse-wave {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.5; }
+      50% { transform: scale(1.2) rotate(180deg); opacity: 0.8; }
+    }
+
+    /* SCROLL ANIMATIONS */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ENHANCED CARD HOVER */
+    .card {
+      background: var(--bg-card);
+      padding: 40px;
+      border-radius: 18px;
+      box-shadow: 0 0 30px rgba(106,13,173,0.15);
+      margin-bottom: 40px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 50px rgba(106,13,173,0.35);
+      border-color: rgba(106,13,173,0.3);
+    }
+
+    /* HERO TEXT ANIMATION */
+    .hero h1 {
+      animation: glow-text 3s ease-in-out infinite;
+    }
+
+    @keyframes glow-text {
+      0%, 100% { filter: drop-shadow(0 0 20px rgba(106,13,173,0.5)); }
+      50% { filter: drop-shadow(0 0 40px rgba(155,107,214,0.8)); }
+    }
+
+    /* BUTTON PULSE */
+    .hero-btn {
+      animation: btn-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes btn-pulse {
+      0%, 100% { box-shadow: 0 0 25px rgba(106,13,173,0.5); }
+      50% { box-shadow: 0 0 45px rgba(106,13,173,0.8); }
+    }
+
+    /* STICKY CTA ANIMATION */
+    .sticky-cta {
+      animation: sticky-pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes sticky-pulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(106,13,173,0.7); transform: scale(1); }
+      50% { box-shadow: 0 0 50px rgba(106,13,173,0.9); transform: scale(1.02); }
+    }
+
+    /* SERVICE LIST ANIMATION */
+    .card ul li {
+      position: relative;
+      padding-left: 5px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .card ul li:hover {
+      transform: translateX(10px);
+      color: var(--purple-light);
+    }
+
+    /* SOUNDCLOUD GLOW */
+    .soundcloud iframe {
+      transition: box-shadow 0.3s ease;
+    }
+
+    .soundcloud:hover iframe {
+      box-shadow: 0 0 40px rgba(106,13,173,0.5);
+    }
+
     @media (max-width: 768px) {
       .hero h1 {
         font-size: 2.2rem;
+      }
+      .floating-eq {
+        display: none;
       }
     }
   </style>
 </head>
 
 <body>
+
+  <!-- PULSING WAVE BACKGROUND -->
+  <div class="wave-bg"></div>
+
+  <!-- FLOATING EQUALIZER -->
+  <div class="floating-eq">
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+    <div class="eq-bar"></div>
+  </div>
 
   <!-- HERO -->
   <section class="hero">
@@ -172,45 +375,30 @@
       Professional music mixing, dialogue editing, and audio post-production.
       Over 25 years of experience helping artists hit the sweet spot.
     </p>
+    <!-- AUDIO VISUALIZER -->
+    <div class="visualizer">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
     <a href="#contact" class="hero-btn">Get Your Mix Started</a>
-  </section>
-
-  <!-- ABOUT -->
-  <section>
-    <div class="card">
-      <h2>About & Services</h2>
-      <p>
-        Sound is what I love to do. There are moments where you hit that sweet spot —
-        and everyone knows it. I live for those moments. That’s my job: making them happen.
-      </p>
-      <ul>
-        <li>Music mixing & production</li>
-        <li>Dialogue editing & post mixing</li>
-        <li>Vocal comping & cleanup</li>
-        <li>25+ years professional experience</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- REVIEW -->
-  <section>
-    <div class="card review">
-      <h2>Client Review</h2>
-      <p>
-        ⭐⭐⭐⭐⭐<br><br>
-        “Devin is a top tier audio engineer! I was unsure at first because he primarily
-        specialized in rock music, and I was looking for something in the R&B genre.
-        His work proved just how fit he is for any job and showcased his versatility.
-        The result was amazing! I recommend Devin for anyone trying to take their music
-        to the next level.”
-      </p>
-      <p><strong>— Faris Badaro (Verified SoundBetter Review)</strong></p>
-    </div>
   </section>
 
   <!-- SOUNDCLOUD -->
   <section class="soundcloud">
-    <div class="card">
+    <div class="card fade-in">
       <h2>Listen to My Work</h2>
       <iframe
         width="100%"
@@ -226,9 +414,42 @@
     </div>
   </section>
 
+  <!-- ABOUT -->
+  <section>
+    <div class="card fade-in">
+      <h2>About & Services</h2>
+      <p>
+        Sound is what I love to do. There are moments where you hit that sweet spot —
+        and everyone knows it. I live for those moments. That's my job: making them happen.
+      </p>
+      <ul>
+        <li>Music mixing & production</li>
+        <li>Dialogue editing & post mixing</li>
+        <li>Vocal comping & cleanup</li>
+        <li>25+ years professional experience</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section>
+    <div class="card review fade-in">
+      <h2>Client Review</h2>
+      <p>
+        ⭐⭐⭐⭐⭐<br><br>
+        "Devin is a top tier audio engineer! I was unsure at first because he primarily
+        specialized in rock music, and I was looking for something in the R&B genre.
+        His work proved just how fit he is for any job and showcased his versatility.
+        The result was amazing! I recommend Devin for anyone trying to take their music
+        to the next level."
+      </p>
+      <p><strong>— Faris Badaro (Verified SoundBetter Review)</strong></p>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section id="contact">
-    <div class="card">
+    <div class="card fade-in">
       <h2>Get in Touch</h2>
       <form action="mailto:wickens.devin@gmail.com" method="POST" enctype="text/plain">
         <input type="text" name="name" placeholder="Your Name" required />
@@ -251,6 +472,24 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Scroll-triggered fade-in animations
+    const fadeElements = document.querySelectorAll('.fade-in');
+
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    fadeElements.forEach(el => fadeObserver.observe(el));
   </script>
 
 </body>
